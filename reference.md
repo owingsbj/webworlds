@@ -71,6 +71,7 @@ These properties are defined:
 </ol>
 - **objects** -- a read-only property that returns an array of all the objects in the world.
 - **persistent** -- if set to true, the world will be saved (every few seconds) allowing the user to restore to the last state when rerunning.  You should set this to true for builder-style worlds.
+- **renderingThreshold** -- farthest distance to where objects are rendered.  This is multiplied by the extent of the object, so if an object is 2x2x2 it will rendered twice as far away as an object that is 1x1x1.
 - **score** -- if it's a game, you can set the score here.  Highest score is maintained across games.  This lets the user try to beat their score from previous games.
 - **skyColor** -- this is the color of the sky (duh!)  In space this is black of course.  The default is a light blue.
 - **status** -- a message that displays at the top of the screen, to the right of the world name.
@@ -175,11 +176,15 @@ You can construct a texture with the file name:
 
 The file name should be a file within the folder of your world.
 
-You can also construct with the scale and rotation:
+You can also construct with scale x and y:
+
+    var t = new Texture("gravel.jpg", 0.5, 0.5);
+
+Or with scale and rotation:
 
     var t = new Texture("brick.png", 0.5, 0.5, 90);
 
-And, thirdly, with scale, rotation and offsets:
+And, fouthly, with scale, rotation and offsets:
 
     var t = new Texture("brick.png", 0.5, 0.5, 90, 0.25, 0.25);
 
@@ -300,6 +305,8 @@ Static properties are the first properties you need to know to properly shape an
 - **position** -- the position of the object.  This is a vector of the three axis x, y and z.  Note that z axis is up/down in WebWorld.
 - **rotation** -- the rotation of the object.  This is a quarternion from which the rotation relative to any axis can be derived.
 - **rotationPoint** -- an offset from the center of the object where rotation is applied.  If default then the object rotates around its center.  Setting this is useful for animations (which generally only rotate appendages and assume the rotation point will make it look right).
+- **roundedTop**, **roundedBottom**, **roundedSides** - for objects that have a sharp edges these boolean properties determine if the edges are slightly rounded.
+- **shadowless** -- if true the object is drawn with no shadow.  This is useful for objects like a sky dome (that would otherwise shadow everything)
 - **shear** -- this slides the top of the object, making the sides seem sloped.  An array of two values is provide [*x shear*, *y shear*].
 - **shininess*Side*** -- how reflective or glossy the surface.
 - **size** -- the size of the object.

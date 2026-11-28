@@ -103,7 +103,9 @@ declare class World {
     moveType: MoveType;
     /** All objects in the world (read-only). */
     readonly objects: Object3D[];
-    /** If true, the world is saved every few seconds and restored on rerun. Set true for builder-style worlds. */
+    /**  Farthest distance to where objects are rendered. */
+    renderingThreshold: number;
+    /** If true, the world is saved every few seconds and restored on rerun. Set this true for builder-style worlds. */
     persistent: boolean;
     /** Game score. The highest score is kept across games. */
     score: number;
@@ -188,6 +190,7 @@ declare class Color {
 declare class Texture {
     /** @param name File within the world's folder (or a built-in texture name, no extension). */
     constructor(name: string);
+    constructor(name: string, scaleX: number, scaleY: number);
     constructor(name: string, scaleX: number, scaleY: number, rotation: number);
     constructor(name: string, scaleX: number, scaleY: number, rotation: number, offsetX: number, offsetY: number);
     /** File name including extension (.png, .jpg). Built-in textures have no extension. */
@@ -216,15 +219,14 @@ declare class Vector {
     x: number;
     y: number;
     z: number;
-    // VERIFY: the mutating methods below are declared void; change to Vector if they return this.
     /** Adds another vector to this vector. */
-    add(vector: Vector): void;
+    add(vector: Vector): Vector;
     /** Reverse-rotates by a quaternion (e.g. to see a vector relative to the avatar's orientation). */
-    antirotate(quaternion: Quaternion): void;
+    antirotate(quaternion: Quaternion): Vector;
     /** Creates a duplicate vector. */
     clone(): Vector;
     /** Sets this vector to the cross product with another vector. */
-    cross(vector: Vector): void;
+    cross(vector: Vector): Vector;
     /** Dot product with another vector. (The reference says it "sets the vector"; VERIFY.) */
     dot(vector: Vector): number;
     /** Reflection of this vector about a plane with the given normal. */
@@ -232,13 +234,13 @@ declare class Vector {
     /** Magnitude of the vector. */
     length(): number;
     /** Scales to length one (stays zero if zero). */
-    normalize(): void;
+    normalize(): Vector;
     /** Rotates by a quaternion. */
-    rotate(quaternion: Quaternion): void;
+    rotate(quaternion: Quaternion): Vector;
     /** Scales by a factor. */
-    scale(factor: number): void;
+    scale(factor: number): Vector;
     /** Subtracts a vector from this vector. */
-    subtract(vector: Vector): void;
+    subtract(vector: Vector): Vector;
 }
 
 declare class Quaternion {
@@ -255,11 +257,11 @@ declare class Quaternion {
     /** Property: rotation in degrees around z. Method: rotate this quaternion around z by d degrees. */
     readonly yaw: number & ((d: number) => void);
     /** Rotates this quaternion around direction x,y,z by d degrees. */
-    spin(d: number, x: number, y: number, z: number): void;
+    spin(d: number, x: number, y: number, z: number): Quaternion;
     /** Rotates this quaternion by another quaternion. */
-    rotate(q: Quaternion): void;
+    rotate(q: Quaternion): Quaternion;
     /** Performs the opposite rotation by another quaternion. */
-    antirotate(q: Quaternion): void;
+    antirotate(q: Quaternion): Quaternion;
     /** Averages with q using weighting fraction f, giving a rotation between the two. */
     nlerp(q: Quaternion, f: number): Quaternion;
 }
@@ -288,6 +290,14 @@ declare class Object3D {
     rotation: Quaternion;
     /** Offset from the center where rotation is applied. */
     rotationPoint: Vector;
+    /** If true, the top edges of the object are slightly rounded. */
+    roundedTop: boolean;
+    /** If true, the bottom edges of the object are slightly rounded. */
+    roundedBottom: boolean;
+    /** If true, the sides edges of the object are slightly rounded. */
+    roundedSides: boolean;
+    /** If true, no shadow will be drawn from the object. */
+    shadowless: boolean;
     /** Slides the top of the object: [x shear, y shear]. */
     shear: [number, number];
     /** Size of the object. */
@@ -660,7 +670,7 @@ declare class HumanMotionBehavior extends Behavior {
 // ---------------------------------------------------------------------------
 
 /** Simulates smoke, explosions, flames, rain, etc. by animating particle images. */
-declare class ParticleEmitter {
+declare class ParticleEmitter extends Object3D {
     constructor();
     /** Location of the emitter. */
     position: Vector;
