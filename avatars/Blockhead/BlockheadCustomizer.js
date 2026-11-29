@@ -1,6 +1,6 @@
 
 // Have some ground for egg avatar to stand on
-ground = new Box(); // for the ground
+var ground = new Box(); // for the ground
 ground.penetratable = false;
 ground.impactSound = "grass";
 ground.colorTop = new Color(0x00E000); // top green, like grass
@@ -10,7 +10,7 @@ ground.position = [0, 0, -126];
 ground.textureTop = new Texture("moss", 0.005, 0.005);
 world.addObject(ground);
 
-skins = {
+var skins = {
     name: ["steve", "verne", "rick", "blue", "stick", "creep"],
     picture: ["steve.jpg", "verne.jpg", "rick.jpg", "blue.jpg", "stick.jpg", "creep.jpg"],
     slim: [true, false, true, true, false, false]
@@ -25,6 +25,8 @@ function changeSkin() {
 		reskin();
 	}
 }
+
+var rounded = false;
 
 function roundShapes() {
     rounded = !rounded;

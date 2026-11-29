@@ -221,6 +221,8 @@ declare class Vector {
     z: number;
     /** Adds another vector to this vector. */
     add(vector: Vector): Vector;
+    /** Adds x, y, z values to this vector. */
+    add(x: number, y: number, z: number);
     /** Reverse-rotates by a quaternion (e.g. to see a vector relative to the avatar's orientation). */
     antirotate(quaternion: Quaternion): Vector;
     /** Creates a duplicate vector. */
@@ -241,6 +243,8 @@ declare class Vector {
     scale(factor: number): Vector;
     /** Subtracts a vector from this vector. */
     subtract(vector: Vector): Vector;
+    /** Sets the vector to all zeros. */
+    zero(): Vector;
 }
 
 declare class Quaternion {
@@ -278,8 +282,10 @@ declare class Object3D {
 
     /** Actions for this object; shown on the right side of the screen when it is selected. */
     actions: Action[];
-    /** [cutout start, cutout end], each 0.0 to 1.0; takes a slice out of the object. */
-    cutout: [number, number];
+    /** cutout start: default 0, indicates where non-cutout begins */
+    cutoutStart: number;
+    /** cutout end: default 1.0, indicates where non-cutout ends */
+    cutoutEnd: number;
     /** Carves out the middle of the object (0.0 to 1.0). */
     hollow: number;
     /** Name of the object; for child objects it names the body part for animations. */
@@ -298,8 +304,10 @@ declare class Object3D {
     roundedSides: boolean;
     /** If true, no shadow will be drawn from the object. */
     shadowless: boolean;
-    /** Slides the top of the object: [x shear, y shear]. */
-    shear: [number, number];
+    /** Slides the top of the object in the x dimension. */
+    shearX: number;
+    /** Slides the top of the object in the y dimension. */
+    shearY: number;
     /** Size of the object. */
     size: Vector;
     /** Pinches the top of the object in the X dimension. VERIFY name and type. */
@@ -598,12 +606,14 @@ declare class Torus extends Object3D {
 
 declare class Plant extends Object3D {
     constructor();
+    /** Designates the type of plant.  It can be: tree, grass. */
+    type: string;
 }
 
 /** A Box with special rendering giving limited visibility when viewed from inside (murky water). */
 declare class Translucency extends Box {
     constructor();
-    /** Color and transparency of the filter placed in front of the camera. VERIFY type. */
+    /** Color and transparency of the filter placed in front of the camera. */
     translucencyMask: Color;
 }
 
@@ -660,8 +670,18 @@ declare class Behavior {
     touchEvent(object: Object3D): void;
 }
 
-/** Built-in behavior; the full list of built-ins is on the Built-Ins page (not included in the reference). */
+/** Built-in behavior; changes the animation according to the movement on land, water and air to mimic human motion. */
 declare class HumanMotionBehavior extends Behavior {
+    constructor();
+}
+
+/** Built-in behavior; makes objects squeeze and stretch as they move as if they were made from a squishy material. */
+declare class SquishyBehavior extends Behavior {
+    constructor();
+}
+
+/** Built-in behavior; makes objects shear as if being pushed by the wind. */
+declare class WindBendBehavior extends Behavior {
     constructor();
 }
 

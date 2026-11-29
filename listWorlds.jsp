@@ -1,4 +1,3 @@
 HelloWorld
 BlockWorld
-BlockWorldAlpha
 BumpersWorld

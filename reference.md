@@ -232,6 +232,7 @@ A Vector has three properties:
 Vector also has quite a few helper methods.  You'll probably not use most of them but it's good to know they exist:
 
 - **add(vector)** -- adds another vector to this vector.
+- **add(number, number, number)** -- add values to the x y and z vector dimensions.
 - **antirotate(quaternion)** -- reverse rotates the vector given a rotation quaternion.  This is useful, for instance, to see a vector relative to the avatar's current orientation.
 - **clone()** -- creates a duplicate vector.
 - **cross(vector)** -- sets the vector to the cross product with another vector.
@@ -242,6 +243,7 @@ Vector also has quite a few helper methods.  You'll probably not use most of the
 - **rotate(quaternion)** -- rotates a vector given a rotation quaternion.
 - **scale(factor)** -- scales the vector by the factor provided.
 - **subtract(vector)** -- subtracts a vector from this vector.
+- **zero()** -- sets the vector to all zeros.
 
 ## Quaternion
 
@@ -313,6 +315,7 @@ Static properties are the first properties you need to know to properly shape an
 - **taper** -- this "pinches" the top of the object making it smaller than the bottom.  There are taper properties for both x and y dimensions.
 - **texture*Side*** -- a Texture object describing the texture of a side.
 - **twist** -- this twists the object causing it to appear like a twisty piece of taffy.
+- **type** -- applies to Plant objects.  Indicates the type of plant this is.  Can be: tree, grass.
 - **translucencyMask** -- applies only to Translucency objects.  Defines the color and transparency of a filter placed in front of the camera to give the illusion of being in a murky substance.
 - **transparency*Side*** -- how transparent a side is.  0.0 is no transparency.  1.0 is full transparency.  A fully transparent side is not drawn, which can be a trick to speeding up rendering of objects with completely unseen surfaces.
 - **vertices** -- for objects that have a circular shape, such as cylnders and spheres, this defines the number of vertices used to draw the circle.  Fewer vertices can turn a circle into an obvious polygon shape, like a pentagon, hexagon or octagon.  By default, circles are draw with 16 vertices.

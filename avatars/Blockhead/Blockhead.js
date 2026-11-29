@@ -10,8 +10,8 @@ avatar.elasticity = -0.5;
 avatar.density = 0.25;
 avatar.addBehavior(new HumanMotionBehavior());
 
-buildAvatarBody = function() {
-    rounded = avatarCustomization.getCustomProperty("rounded", false) == true;
+function buildAvatarBody() {
+    var rounded = avatarCustomization.getCustomProperty("rounded", false) == true;
 
     // build the avatar
     body = new Box();
@@ -77,9 +77,9 @@ buildAvatarBody = function() {
 
 }
 
-reskin = function() {
-    skin = avatarCustomization.getCustomProperty("skin", "steve_skin.png");
-    slim = avatarCustomization.getCustomProperty("slim", true) == true;
+function reskin() {
+    var skin = avatarCustomization.getCustomProperty("skin", "steve_skin.png");
+    var slim = avatarCustomization.getCustomProperty("slim", true) == true;
 
     var skinTexture = new Texture(skin);
     skinTexture.pixelated = true;
