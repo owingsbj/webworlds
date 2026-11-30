@@ -9,8 +9,8 @@ world.playSong("theme_song.ogg", 0.1);
 world.preloadSound("bonk2");
 world.preloadSound("bonk4");
 world.preloadSound("concrete");
-world.preloadSound("loosingSound");
-world.preloadSound("winningSound");
+world.preloadSound("loosing");
+world.preloadSound("winning");
 world.preloadSound("course1_song");
 world.preloadSound("theme_song.ogg");
 
@@ -45,8 +45,11 @@ var raceStartTime = 0;
 var maxPlayTime = 60;
 /** @type {CarData[]} */
 var cars = []; // array of carData plain JS objects
+/** @type {Object3D[]} */
 var trackObjects = [];
+/** @type {Object3D | null} */
 var elevator = null;
+/** @type {Object3D | null} */
 var lastHitCar = null;
 
 var courseNames = ["Classic", "Water", "Trampoline", "Space", "Bowl", "Levels"];
@@ -1166,8 +1169,7 @@ function stopPlaying() {
  * Select a course from menu
  */
 function selectCourseMenu() {
-    var choice = select("Select Course", courseNames, courseImages);
-    var index = courseNames.indexOf(choice);
+    var index = select("Select Course", courseNames, courseImages);
     if (index >= 0) {
         currentCourse = index + 1;
         makeTrack(currentCourse);
