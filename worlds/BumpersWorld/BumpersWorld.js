@@ -14,11 +14,36 @@ world.preloadSound("winningSound");
 world.preloadSound("course1_song");
 world.preloadSound("theme_song.ogg");
 
+// Definitions of internal objects
+/**
+ * @typedef {Object} CarData
+ * @property {number} index
+ * @property {Object3D} carObj
+ * @property {Object3D} leftstick
+ * @property {Object3D} rightstick
+ * @property {Object3D} leftstickforward
+ * @property {Object3D} rightstickforward
+ * @property {DriverData} driverData
+ * @property {number} nextAiTime
+ */
+/**
+ * @typedef {Object} DriverData
+ * @property {Object3D} driverObj
+ * @property {Object3D} head
+ * @property {Object3D} leftarm
+ * @property {Object3D} rightarm
+ * @property {Object3D} leftarmforward
+ * @property {Object3D} rightarmforward
+ * @property {number} type
+ */
+
+
 // State variables
 var currentCourse = 1;
 var playing = false;
 var raceStartTime = 0;
 var maxPlayTime = 60;
+/** @type {CarData[]} */
 var cars = []; // array of carData plain JS objects
 var trackObjects = [];
 var elevator = null;
@@ -44,54 +69,73 @@ var carColors = [
 ];
 
 /**
- * Driver control helper functions
+ * Driver control helper function
+ * @param {DriverData} d
  */
 function driverForward(d) {
     d.leftarm.transparency = 1;
     d.rightarm.transparency = 1;
     d.leftarmforward.transparency = 0;
     d.rightarmforward.transparency = 0;
-    d.head.texture = new Texture("face" + d.type);
+    d.head.texture = new Texture("face" + d.type + ".png");
 }
 
+/**
+ * Driver control helper function
+ * @param {DriverData} d
+ */
 function driverBack(d) {
     d.leftarm.transparency = 0;
     d.rightarm.transparency = 0;
     d.leftarmforward.transparency = 1;
     d.rightarmforward.transparency = 1;
-    d.head.texture = new Texture("face" + d.type);
+    d.head.texture = new Texture("face" + d.type + ".png");
 }
 
+/**
+ * Driver control helper function
+ * @param {DriverData} d
+ */
 function driverLeft(d) {
     d.leftarm.transparency = 0;
     d.rightarm.transparency = 1;
     d.leftarmforward.transparency = 1;
     d.rightarmforward.transparency = 0;
-    d.head.texture = new Texture("face" + d.type);
+    d.head.texture = new Texture("face" + d.type + ".png");
 }
 
+/**
+ * Driver control helper function
+ * @param {DriverData} d
+ */
 function driverRight(d) {
     d.leftarm.transparency = 1;
     d.rightarm.transparency = 0;
     d.leftarmforward.transparency = 0;
     d.rightarmforward.transparency = 1;
-    d.head.texture = new Texture("face" + d.type);
+    d.head.texture = new Texture("face" + d.type + ".png");
 }
 
+/**
+ * Driver control helper function
+ * @param {DriverData} d
+ * @param {boolean} crashed
+ */
 function driverStopped(d, crashed) {
     d.leftarm.transparency = 0;
     d.rightarm.transparency = 0;
     d.leftarmforward.transparency = 1;
     d.rightarmforward.transparency = 1;
     if (crashed) {
-        d.head.texture = new Texture("face" + d.type + "o");
+        d.head.texture = new Texture("face" + d.type + "o.png");
     } else {
-        d.head.texture = new Texture("face" + d.type);
+        d.head.texture = new Texture("face" + d.type + ".png");
     }
 }
 
 /**
- * Car control helper functions
+ * Car control helper function
+ * @param {CarData} c
  */
 function carLeft(c) {
     c.leftstick.transparency = 0;
@@ -101,6 +145,10 @@ function carLeft(c) {
     driverLeft(c.driverData);
 }
 
+/**
+ * Car control helper function
+ * @param {CarData} c
+ */
 function carRight(c) {
     c.leftstick.transparency = 1;
     c.rightstick.transparency = 0;
@@ -109,6 +157,10 @@ function carRight(c) {
     driverRight(c.driverData);
 }
 
+/**
+ * Car control helper function
+ * @param {CarData} c
+ */
 function carForward(c) {
     c.leftstick.transparency = 1;
     c.rightstick.transparency = 1;
@@ -117,6 +169,10 @@ function carForward(c) {
     driverForward(c.driverData);
 }
 
+/**
+ * Car control helper function
+ * @param {CarData} c
+ */
 function carBack(c) {
     c.leftstick.transparency = 0;
     c.rightstick.transparency = 0;
@@ -125,6 +181,11 @@ function carBack(c) {
     driverBack(c.driverData);
 }
 
+/**
+ * Car control helper function
+ * @param {CarData} c
+ * @param {boolean} crashed
+ */
 function carStopped(c, crashed) {
     c.leftstick.transparency = 0;
     c.rightstick.transparency = 0;
@@ -135,8 +196,12 @@ function carStopped(c, crashed) {
 
 /**
  * Driver constructor helper function - returns plain JS object holding driver elements
+ * @returns {DriverData}
+ * @param {number} height
+ * @param {number} bulk
+ * @param {number} type
  */
-function buildDriver(height, bulk, type, car) {
+function buildDriver(height, bulk, type) {
     var shade = 0.6 + Math.random() * 0.4;
     var skin = new Color(1.0 * shade, 0.8 * shade, 0.7 * shade);
     var shirt = new Color(0.5 + Math.random() * 0.5, 0.5 + Math.random() * 0.5, 0.5 + Math.random() * 0.5);
@@ -145,7 +210,6 @@ function buildDriver(height, bulk, type, car) {
     var driver = new Sphere();
     driver.name = "driver";
     driver.phantom = true;
-    driver.monolithic = true;
     driver.size = new Vector(0.5 + bulk, 0.3 + bulk, 0.6 + height);
     driver.taperX = -0.2;
     driver.color = shirt;
@@ -156,7 +220,6 @@ function buildDriver(height, bulk, type, car) {
     rear.vertices = 8;
     rear.name = "rear";
     rear.phantom = true;
-    rear.monolithic = true;
     rear.size = new Vector(0.5 + bulk, 0.4 + bulk, 0.4);
     rear.position = new Vector(0, 0, -0.25 + height / 2);
     rear.color = pants;
@@ -168,12 +231,11 @@ function buildDriver(height, bulk, type, car) {
     head.phantom = true;
     head.size = new Vector(0.25 + bulk / 2, 0.25, 0.3);
     head.position = new Vector(0, 0, 0.425 + height / 2);
-    head.rotation = new Quaternion(0, 180, 0);
     var headTaper = Math.random() * 0.4 - 0.2;
     head.taperX = headTaper;
     head.taperY = headTaper;
     head.color = skin;
-    head.texture = new Texture("face" + type, 1, 1, 180);
+    head.texture = new Texture("face" + type + ".png", 1, 1, 180);
     world.addObject(head);
     driver.addChild(head);
 
@@ -184,8 +246,8 @@ function buildDriver(height, bulk, type, car) {
     nose.size = new Vector(0.06 + Math.random() * 0.02 - 0.01, 0.08 + Math.random() * 0.02 - 0.01, 0.07 + Math.random() * 0.02 - 0.01);
     nose.taperX = 0.5;
     nose.taperY = 0.5;
-    nose.rotation = new Quaternion(0, 180, 0);
-    nose.position = new Vector(0, -0.115, -0.02);
+//    nose.rotation = new Quaternion(0, 180, 0);
+    nose.position = new Vector(0, -0.115, 0.02);
     world.addObject(nose);
     head.addChild(nose);
 
@@ -199,7 +261,7 @@ function buildDriver(height, bulk, type, car) {
         pigleft.phantom = true;
         pigleft.size = new Vector(0.1, 0.1, 0.3);
         pigleft.color = hairColor;
-        pigleft.position = new Vector(-0.13, 0.05, 0.06);
+        pigleft.position = new Vector(-0.13, 0.05, -0.06);
         pigleft.rotation = new Quaternion(15, 25, 0);
         world.addObject(pigleft);
         head.addChild(pigleft);
@@ -209,7 +271,7 @@ function buildDriver(height, bulk, type, car) {
         pigright.phantom = true;
         pigright.size = new Vector(0.1, 0.1, 0.3);
         pigright.color = hairColor;
-        pigright.position = new Vector(0.13, 0.05, 0.06);
+        pigright.position = new Vector(0.13, 0.05, -0.06);
         pigright.rotation = new Quaternion(15, -25, 0);
         world.addObject(pigright);
         head.addChild(pigright);
@@ -224,7 +286,7 @@ function buildDriver(height, bulk, type, car) {
         pigleft.phantom = true;
         pigleft.size = new Vector(0.35, 0.2, 0.4);
         pigleft.color = hairColor;
-        pigleft.position = new Vector(-0.03, 0.05, 0.06);
+        pigleft.position = new Vector(-0.03, 0.05, -0.06);
         pigleft.rotation = new Quaternion(15, 30, 0);
         world.addObject(pigleft);
         head.addChild(pigleft);
@@ -246,7 +308,7 @@ function buildDriver(height, bulk, type, car) {
         pigright.phantom = true;
         pigright.size = new Vector(0.35, 0.2, 0.4);
         pigright.color = hairColor;
-        pigright.position = new Vector(0.03, 0.05, 0.06);
+        pigright.position = new Vector(0.03, 0.05, -0.06);
         pigright.rotation = new Quaternion(15, -30, 0);
         world.addObject(pigright);
         head.addChild(pigright);
@@ -262,7 +324,7 @@ function buildDriver(height, bulk, type, car) {
         hat.cutoutStart = 0;
         hat.cutoutEnd = 0.5;
         hat.size = new Vector(0.3 + bulk / 2, 0.3 + bulk / 2, 0.3 + bulk / 2);
-        hat.position = new Vector(0, 0, -0.1);
+        hat.position = new Vector(0, 0, 0.1);
         hat.rotation = new Quaternion(0, 90, 0);
         hat.color = new Color(0, 0, 0);
         world.addObject(hat);
@@ -273,7 +335,7 @@ function buildDriver(height, bulk, type, car) {
         brim.vertices = 8;
         brim.phantom = true;
         brim.size = new Vector(0.3 + bulk / 2, 0.3 + bulk / 2, 0.01);
-        brim.position = new Vector(0, -0.1, -0.1);
+        brim.position = new Vector(0, -0.1, 0.1);
         brim.color = new Color(0, 0, 0);
         world.addObject(brim);
         head.addChild(brim);
@@ -283,7 +345,7 @@ function buildDriver(height, bulk, type, car) {
     if (Math.random() < 0.35) {
         var h = 0.05 + Math.random() * 0.05;
         var glassesColor = new Color(0, 0, 0);
-        var glassTex = Math.random() > 0.5 ? "glasses" : "sunglasses";
+        var glassTex = Math.random() > 0.5 ? "glasses.png" : "sunglasses.png";
 
         var spec1 = new Cylinder();
         spec1.fixed = true;
@@ -291,7 +353,7 @@ function buildDriver(height, bulk, type, car) {
         spec1.phantom = true;
         spec1.size = new Vector(0.1, h, 0.01);
         spec1.rotation = new Quaternion(90, 0, 0);
-        spec1.position = new Vector(0.06, -0.12, -0.06);
+        spec1.position = new Vector(0.06, -0.12, 0.06);
         spec1.colorSide1 = glassesColor;
         spec1.transparencyTop = 0.01;
         spec1.transparencyBottom = 0.01;
@@ -306,7 +368,7 @@ function buildDriver(height, bulk, type, car) {
         spec2.phantom = true;
         spec2.size = new Vector(0.1, h, 0.01);
         spec2.rotation = new Quaternion(90, 0, 0);
-        spec2.position = new Vector(-0.06, -0.12, -0.06);
+        spec2.position = new Vector(-0.06, -0.12, 0.06);
         spec2.colorSide1 = glassesColor;
         spec2.transparencyTop = 0.01;
         spec2.transparencyBottom = 0.01;
@@ -321,7 +383,7 @@ function buildDriver(height, bulk, type, car) {
         handle1.phantom = true;
         handle1.size = new Vector(0.01, 0.01, 0.2);
         handle1.rotation = new Quaternion(90, 0, 10);
-        handle1.position = new Vector(0.12, -0.02, -0.06);
+        handle1.position = new Vector(0.12, -0.02, 0.06);
         world.addObject(handle1);
         head.addChild(handle1);
 
@@ -331,7 +393,7 @@ function buildDriver(height, bulk, type, car) {
         handle2.phantom = true;
         handle2.size = new Vector(0.01, 0.01, 0.2);
         handle2.rotation = new Quaternion(90, 0, -10);
-        handle2.position = new Vector(-0.12, -0.02, -0.06);
+        handle2.position = new Vector(-0.12, -0.02, 0.06);
         world.addObject(handle2);
         head.addChild(handle2);
 
@@ -340,7 +402,7 @@ function buildDriver(height, bulk, type, car) {
         bridge.fixed = true;
         bridge.phantom = true;
         bridge.size = new Vector(0.05, 0.01, 0.01);
-        bridge.position = new Vector(0, -0.12, -0.06);
+        bridge.position = new Vector(0, -0.12, 0.06);
         world.addObject(bridge);
         head.addChild(bridge);
     }
@@ -351,7 +413,6 @@ function buildDriver(height, bulk, type, car) {
     leftleg.fixed = true;
     leftleg.vertices = 5;
     leftleg.phantom = true;
-    leftleg.monolithic = true;
     leftleg.size = new Vector(legsize, legsize, 0.5 + height / 2);
     leftleg.rotation = new Quaternion(90, 0, 0);
     leftleg.position = new Vector(-0.15, -0.25, -0.3);
@@ -363,7 +424,6 @@ function buildDriver(height, bulk, type, car) {
     rightleg.fixed = true;
     rightleg.vertices = 5;
     rightleg.phantom = true;
-    rightleg.monolithic = true;
     rightleg.size = new Vector(legsize, legsize, 0.5 + height / 2);
     rightleg.rotation = new Quaternion(90, 0, 0);
     rightleg.position = new Vector(0.15, -0.25, -0.3);
@@ -373,7 +433,6 @@ function buildDriver(height, bulk, type, car) {
 
     var leftarm = new Torus();
     leftarm.phantom = true;
-    leftarm.monolithic = true;
     leftarm.cutoutStart = 0;
     leftarm.cutoutEnd = 0.5;
     leftarm.size = new Vector(0.25, 0.6, 0.1);
@@ -385,7 +444,6 @@ function buildDriver(height, bulk, type, car) {
 
     var rightarm = new Torus();
     rightarm.phantom = true;
-    rightarm.monolithic = true;
     rightarm.cutoutStart = 0.5;
     rightarm.cutoutEnd = 1.0;
     rightarm.size = new Vector(0.25, 0.6, 0.1);
@@ -397,7 +455,6 @@ function buildDriver(height, bulk, type, car) {
 
     var leftarmforward = new Torus();
     leftarmforward.phantom = true;
-    leftarmforward.monolithic = true;
     leftarmforward.cutoutStart = 0;
     leftarmforward.cutoutEnd = 0.5;
     leftarmforward.size = new Vector(0.2, 0.8, 0.1);
@@ -410,7 +467,6 @@ function buildDriver(height, bulk, type, car) {
 
     var rightarmforward = new Torus();
     rightarmforward.phantom = true;
-    rightarmforward.monolithic = true;
     rightarmforward.cutoutStart = 0.5;
     rightarmforward.cutoutEnd = 1.0;
     rightarmforward.size = new Vector(0.2, 0.8, 0.1);
@@ -434,6 +490,8 @@ function buildDriver(height, bulk, type, car) {
 
 /**
  * Creates a car object with attachments and driver - returns plain JS object holding car elements
+ * @param {number} index
+ * @returns {CarData}
  */
 function createCar(index) {
     var carColor = carColors[index - 1] || carColors[0];
@@ -454,7 +512,6 @@ function createCar(index) {
     tube.vertices = 32;
     tube.phantom = true;
     tube.pickable = true;
-    //tube.monolithic = true;
     tube.size = new Vector(2, 2, 0.75);
     tube.color = carColor.darker().darker();
     world.addObject(tube);
@@ -464,7 +521,6 @@ function createCar(index) {
     platform.fixed = true;
     platform.vertices = 5;
     platform.phantom = true;
-    platform.monolithic = true;
     platform.size = new Vector(1.5, 1.5, 0.25);
     platform.color = carColor;
     world.addObject(platform);
@@ -473,7 +529,6 @@ function createCar(index) {
     var seat = new Cylinder();
     seat.vertices = 32;
     seat.phantom = true;
-    seat.monolithic = true;
     seat.size = new Vector(0.75, 1, 0.1);
     seat.position = new Vector(0, 0.5, 0.4);
     seat.rotation = new Quaternion(70, 0, 0);
@@ -483,7 +538,6 @@ function createCar(index) {
 
     var leftstick = new Cylinder();
     leftstick.phantom = true;
-    leftstick.monolithic = true;
     leftstick.color = carColor;
     leftstick.size = new Vector(0.05, 0.05, 0.5);
     leftstick.position = new Vector(-0.3, -0.2, 0.3);
@@ -494,7 +548,6 @@ function createCar(index) {
 
     var rightstick = new Cylinder();
     rightstick.phantom = true;
-    rightstick.monolithic = true;
     rightstick.color = carColor;
     rightstick.size = new Vector(0.3, -0.2, 0.3);
     rightstick.rotation = new Quaternion(0, 20, 0);
@@ -504,7 +557,6 @@ function createCar(index) {
 
     var leftstickforward = new Cylinder();
     leftstickforward.phantom = true;
-    leftstickforward.monolithic = true;
     leftstickforward.color = carColor;
     leftstickforward.size = new Vector(0.05, 0.05, 0.5);
     leftstickforward.position = new Vector(-0.3, -0.25, 0.3);
@@ -516,7 +568,6 @@ function createCar(index) {
 
     var rightstickforward = new Cylinder();
     rightstickforward.phantom = true;
-    rightstickforward.monolithic = true;
     rightstickforward.color = carColor;
     rightstickforward.size = new Vector(0.05, 0.05, 0.5);
     rightstickforward.position = new Vector(0.3, -0.25, 0.3);
@@ -530,7 +581,7 @@ function createCar(index) {
     var bulk = (index === 1) ? 0 : (Math.random() * 0.4 - 0.2);
     var type = (index === 1) ? 1 : Math.floor(Math.random() * 4 + 1);
 
-    var driverData = buildDriver(height, bulk, type, car);
+    var driverData = buildDriver(height, bulk, type);
     driverData.driverObj.position = new Vector(0, 0.2, 0.1 + driverData.driverObj.size.z / 2);
     driverData.driverObj.rotation = new Quaternion(-10, 0, 0);  // leans the driver back in the seat
     driverData.driverObj.fixed = true;
@@ -562,6 +613,7 @@ avatar = cars[0].carObj;
 
 /**
  * Builds the track corresponding to the selected course number (1-6)
+ * @param {number} courseNum
  */
 function makeTrack(courseNum) {
     // Clear previous track objects
@@ -588,7 +640,7 @@ function makeTrack(courseNum) {
         floor.size = new Vector(26, 26, 10);
         floor.position = new Vector(0, 0, -5);
         floor.fixed = true;
-        floor.texture = new Texture("track_floor");
+        floor.texture = new Texture("track_floor.png");
         floor.elasticity = 0;
         world.addObject(floor);
         trackObjects.push(floor);
@@ -656,7 +708,6 @@ function makeTrack(courseNum) {
         trackObjects.push(roof);
 
         var floor = new Cylinder();
-        floor.monolithic = true;
         floor.size = new Vector(32, 32, 10);
         floor.position = new Vector(0, 0, -5);
         floor.fixed = true;
@@ -671,7 +722,6 @@ function makeTrack(courseNum) {
 
         var wall = new Cylinder();
         wall.name = "wall1";
-        wall.monolithic = true;
         wall.size = new Vector(33, 33, 11);
         wall.position = new Vector(0, 0, -5);
         wall.fixed = true;
@@ -698,7 +748,7 @@ function makeTrack(courseNum) {
         floor.position = new Vector(0, 0, -5);
         floor.hollow = 0.25;
         floor.fixed = true;
-        floor.texture = new Texture("track_floor");
+        floor.texture = new Texture("track_floor.png");
         floor.elasticity = 0;
         world.addObject(floor);
         trackObjects.push(floor);
@@ -733,9 +783,8 @@ function makeTrack(courseNum) {
         sky.hollow = 0.90;
         sky.size = new Vector(5000, 5000, 5000);
         sky.position = new Vector(0, 0, 0);
-        sky.monolithic = true;
         sky.fullBright = true;
-        sky.texture = new Texture("space", 0.1, 0.1);
+        sky.texture = new Texture("space.png", 0.1, 0.1);
         world.addObject(sky);
         trackObjects.push(sky);
 
@@ -744,7 +793,7 @@ function makeTrack(courseNum) {
         planet.vertices = 64;
         planet.size = new Vector(1000, 1000, 1000);
         planet.position = new Vector(-500, 0, -400);
-        planet.texture = new Texture("planet");
+        planet.texture = new Texture("planet.png");
         planet.angularVelocity = new Vector(0, 0, 5);
         world.addObject(planet);
         trackObjects.push(planet);
@@ -754,7 +803,7 @@ function makeTrack(courseNum) {
         moon.phantom = true;
         moon.size = new Vector(100, 100, 100);
         moon.position = new Vector(500, 0, 100);
-        moon.texture = new Texture("moon");
+        moon.texture = new Texture("moon.png");
         moon.fullBright = true;
         world.addObject(moon);
         trackObjects.push(moon);
@@ -764,7 +813,7 @@ function makeTrack(courseNum) {
         floor.size = new Vector(25, 25, 5);
         floor.position = new Vector(0, 0, -2.5);
         floor.fixed = true;
-        floor.texture = new Texture("mesh", 0.1, 0.1);
+        floor.texture = new Texture("mesh.png", 0.1, 0.1);
         floor.transparency = 0.01;
         world.addObject(floor);
         trackObjects.push(floor);
@@ -774,7 +823,7 @@ function makeTrack(courseNum) {
         roof.size = new Vector(25, 25, 10);
         roof.position = new Vector(0, 0, 15);
         roof.fixed = true;
-        roof.texture = new Texture("mesh", 0.1, 0.1);
+        roof.texture = new Texture("mesh.png", 0.1, 0.1);
         roof.transparency = 0.01;
         world.addObject(roof);
         trackObjects.push(roof);
@@ -786,7 +835,7 @@ function makeTrack(courseNum) {
         wall1.position = new Vector(0, 0, 5);
         wall1.fixed = true;
         wall1.transparency = 0.01;
-        wall1.texture = new Texture("mesh", 0.1, 0.1);
+        wall1.texture = new Texture("mesh.png", 0.1, 0.1);
         world.addObject(wall1);
         trackObjects.push(wall1);
 
@@ -815,7 +864,7 @@ function makeTrack(courseNum) {
         floor.hollow = 0.85;
         floor.cutoutEnd = 0.5;
         floor.rotation = new Quaternion(0, 90, 0);
-        floor.texture = new Texture("track_floor");
+        floor.texture = new Texture("track_floor.png");
         floor.elasticity = 0;
         floor.friction = 0;
         world.addObject(floor);
@@ -828,7 +877,7 @@ function makeTrack(courseNum) {
         wall1.position = new Vector(0, 0, 10);
         wall1.fixed = true;
         wall1.transparency = 0.01;
-        wall1.texture = new Texture("mesh", 0.01, 0.01);
+        wall1.texture = new Texture("mesh.png", 0.01, 0.01);
         world.addObject(wall1);
         trackObjects.push(wall1);
 
@@ -855,8 +904,7 @@ function makeTrack(courseNum) {
         floor.size = new Vector(25, 25, 4);
         floor.position = new Vector(0, 0, -1.5);
         floor.fixed = true;
-        floor.monolithic = true;
-        floor.texture = new Texture("track_floor");
+        floor.texture = new Texture("track_floor.png");
         floor.elasticity = 0;
         world.addObject(floor);
         trackObjects.push(floor);
@@ -866,7 +914,6 @@ function makeTrack(courseNum) {
         level2.position = new Vector(0, 0, 5);
         level2.hollow = 0.25;
         level2.fixed = true;
-        level2.monolithic = true;
         level2.texture = new Texture("concrete", 0.01, 0.01);
         level2.transparency = 0.01;
         level2.elasticity = 0;
@@ -878,7 +925,6 @@ function makeTrack(courseNum) {
         level3.position = new Vector(0, 0, 10);
         level3.hollow = 0.25;
         level3.fixed = true;
-        level3.monolithic = true;
         level3.texture = new Texture("concrete", 0.01, 0.01);
         level3.transparency = 0.01;
         level3.elasticity = 0;
@@ -898,7 +944,6 @@ function makeTrack(courseNum) {
         wall1.hollow = 0.9;
         wall1.position = new Vector(0, 0, 10);
         wall1.fixed = true;
-        wall1.monolithic = true;
         wall1.transparency = 0.5;
         wall1.texture = new Texture("concrete");
         world.addObject(wall1);
@@ -1128,19 +1173,19 @@ function selectCourseMenu() {
         makeTrack(currentCourse);
         stopPlaying();
         if (currentCourse === 4) {
-            world.avatarActions = [new Action("Up", function() {
+            avatar.actions = [new Action("Up", function() {
                 avatar.thrust = new Vector(0, 0, 25);
             }), new Action("Down", function() {
                 avatar.thrust = new Vector(0, 0, -25);
             })];
         } else {
-            world.avatarActions = [];
+            avatar.actions = [];
         }
     }
 }
 
 // Set up World Actions
-world.worldActions = [
+world.actions = [
     new Action("Start", function() { startPlaying(); }),
     new Action("Course", function() { selectCourseMenu(); })
 ];
