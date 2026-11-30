@@ -451,7 +451,7 @@ The methods of the Behavior object shouldn't be called.  They are meant to be im
 
 ## ParticleEmitter
 
-A particle emitter is a special object that can be used to simulate smoke, explosions, flames, rain, or similar effects.  It does this by moving images, called particles, through an animation, either once or repeatedly, and with some randomness.  The aspects of the animation are set as properties.  The image used, number of particles used, and rate of animation are also properties.  If the animation is not repeated, it can be triggered with the startAnimation method.
+A particle emitter is a special 3D object that can be used to simulate smoke, explosions, flames, rain, or similar effects.  It does this by moving images, called particles, through an animation, either once or repeatedly, and with some randomness.  The aspects of the animation are set as properties.  The image used, number of particles used, and rate of animation are also properties.  The startAnimation method must be called to trigger the particle emitter animation to run.
 
 By default, a particle emitter will emit a white square.  This is actually 100 particles all rendering in one place, until you change some of the properties to give the particles an image, spread the particles out and give them velocity.
 
