@@ -339,8 +339,8 @@ function createBlock(position) {
 		block = new Box();
 		block.penetratable = false;
 		block.impactSound = "concrete";
-		block.texture = new Texture("brick.jpg", 1, 2);
-		block.textureTop = new Texture("brick.jpg", 0.25, 4);
+		block.texture = new Texture("brick.jpg");
+		block.texture.autoTile = true;
 		block.shininess = 0.1;  // so the bump map shows
 		block.shininessTop = 0.1;  // so the bump map shows
 		block.size = new Vector(1.9999, 1.9999, 1);
@@ -370,8 +370,8 @@ function createBlock(position) {
 		block = new Box();
 		block.penetratable = false;
 		block.impactSound = "concrete";
-		block.texture = new Texture("brick.jpg", 1, 2);
-		block.textureTop = new Texture("brick.jpg", 0.25, 4);
+		block.texture = new Texture("brick.jpg");
+		block.texture.autoTile = true;
 		block.shininess = 0.1;  // so the bump map shows
 		block.shininessTop = 0.1;  // so the bump map shows
 		block.size = new Vector(1.9999, 1.9999, 1);
@@ -402,8 +402,8 @@ function createBlock(position) {
 		block = new Box();
 		block.penetratable = false;
 		block.impactSound = "concrete";
-		block.texture = new Texture("brick.jpg", 1, 2);
-		block.textureTop = new Texture("brick.jpg", 0.25, 4);
+		block.texture = new Texture("brick.jpg");
+		block.texture.autoTile = true;
 		block.shininess = 0.1;  // so the bump map shows
 		block.shininessTop = 0.1;  // so the bump map shows
 		block.size = new Vector(1.9999, 1.9999, 1);
