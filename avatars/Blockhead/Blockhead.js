@@ -31,8 +31,8 @@ function buildAvatarBody() {
     focus = new Box();
     focus.name = "focus";
     focus.transparency = 1.0;
-    focus.position = new Vector(0, -0.25, 0.125);
-    head.addChild(focus);
+    focus.position = new Vector(0, -0.25, 0.625);
+    body.addChild(focus);
 
     leftArm = new Box();
     leftArm.name = "left arm";

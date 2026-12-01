@@ -74,8 +74,8 @@ head.addChild(rightEye);
 var focus = new Sphere();
 focus.name = "focus";
 focus.transparency = 1.0;
-focus.position = new Vector(0, -0.2, 0.1);
-head.addChild(focus);
+focus.position = new Vector(0, -0.1, 0.15);
+neck.addChild(focus);
 
 var chest = new Sphere();
 chest.name = "chest";
