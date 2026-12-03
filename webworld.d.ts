@@ -203,6 +203,8 @@ declare class Texture {
     offsetY: number;
     /** Texture is automatically scaled based on size of surface. */
     autoTile: boolean;
+    /** Texture pixels are left visible. */
+    pixelated: boolean;
     /** Rate of movement of the offset along X (flowing liquid effects). */
     velocityX: number;
     /** Rate of movement of the offset along Y. */
@@ -210,7 +212,7 @@ declare class Texture {
     /** Rate of change of the rotation. */
     aMomentum: number;
     /** Sets scale, offset and rotation to map only a sub-region of the image (values normally in pixels). */
-    subMap(totalWidth: number, totalHeight: number, width: number, height: number, left: number, right: number, rotation: number): void;
+    subMap(totalWidth: number, totalHeight: number, width: number, height: number, left: number, right: number, rotation?: number): Texture;
 }
 
 /** WebWorld uses a Z-up coordinate system. */
