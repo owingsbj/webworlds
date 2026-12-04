@@ -30,6 +30,10 @@ declare var console: Console;
 declare var user: User;
 /** The world. Already exists; never create it. */
 declare var world: World;
+/** Built-in action to quit. */
+declare var quitAction: Action;
+/** Built-in action to change viewpoint. */
+declare var viewAction: Action;
 
 /** Pop up a message box. Play stops while it is displayed. */
 declare function alert(message: string): void;

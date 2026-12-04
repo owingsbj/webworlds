@@ -126,6 +126,16 @@ It can also be constructed and provided the event to call when the action button
 
     var action = new Action("jump", jumpFunction);
 
+There are two built-in actions that appear by default as the world menu:
+
+    quitAction -- prompts to quit the world and quits if user says OK.
+
+    viewAction -- changes the viewpoint relative to the avatar.
+
+These are initially defined as the world menu like so:
+
+    world.actions = [quitAction, viewAction];
+
 #### Properties
 
 The following properties exist on an action:
