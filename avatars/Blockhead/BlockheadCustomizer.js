@@ -5,8 +5,8 @@ ground.penetratable = false;
 ground.impactSound = "grass";
 ground.colorTop = new Color(0x00E000); // top green, like grass
 ground.color = new Color(0x404000); // all others sides brown
-ground.size = [1000, 1000, 250];
-ground.position = [0, 0, -126];
+ground.size = new Vector(1000, 1000, 250);
+ground.position = new Vector(0, 0, -126);
 ground.textureTop = new Texture("moss", 0.005, 0.005);
 world.addObject(ground);
 
@@ -31,7 +31,10 @@ var rounded = false;
 function roundShapes() {
     rounded = !rounded;
 	avatarCustomization.setCustomProperty("rounded", rounded);
-	avatar.removeChild(body);
+	var body = avatar.getChild("torso");
+	if (body != null) {
+		avatar.removeChild(body);
+	}
 	buildAvatarBody();
 	reskin();
 }
@@ -39,4 +42,29 @@ function roundShapes() {
 avatar.actions = [
 	new Action("Skin", changeSkin),
 	new Action("Round", roundShapes)
+];
+
+function animate() {
+	var s = select("Select animation", ["walk", "run", "tread", "swim", "fall", "stop"]);
+	if (s != null) {
+		if (s == 0) {
+			avatar.startAnimation("walking", 1, 1);
+		} else if (s == 1) {
+			avatar.startAnimation("running", 1, 1);
+		} else if (s == 2) {
+			avatar.startAnimation("treading", 1, 1);
+		} else if (s == 3) {
+			avatar.startAnimation("swimming", 1, 1);
+		} else if (s == 4) {
+			avatar.startAnimation("falling", 1, 1);
+		} else {
+			avatar.stopAnimation();
+		}
+	}
+}
+
+world.actions = [
+	quitAction,
+	viewAction,
+	new Action("Animate", animate)
 ];
