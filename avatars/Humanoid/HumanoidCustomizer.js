@@ -15,30 +15,27 @@ ground.textureTop = new Texture("moss", 0.005, 0.005);
 world.addObject(ground);
 
 // Action to make the avatar walk, run, etc
-function walk() {
-	avatar.startAnimation("walking", 1, 1);
-}
-function run() {
-	avatar.startAnimation("running", 1, 1);
-}
-function tread() {
-	avatar.startAnimation("treading", 1, 1);
-}
-function swim() {
-	avatar.startAnimation("swimming", 1, 1);
-}
-function fall() {
-	avatar.startAnimation("falling", 1, 1);
-}
-function stop() {
-	avatar.stopAnimation();
+function animate() {
+	var s = select("Select animation", ["walk", "run", "tread", "swim", "fall", "stop"]);
+	if (s != null) {
+		if (s == 0) {
+			avatar.startAnimation("walking", 1, 1);
+		} else if (s == 1) {
+			avatar.startAnimation("running", 1, 1);
+		} else if (s == 2) {
+			avatar.startAnimation("treading", 1, 1);
+		} else if (s == 3) {
+			avatar.startAnimation("swimming", 1, 1);
+		} else if (s == 4) {
+			avatar.startAnimation("falling", 1, 1);
+		} else {
+			avatar.stopAnimation();
+		}
+	}
 }
 
-avatar.actions = [
-	new Action("Walk", walk),
-	new Action("Run", run),
-	new Action("Tread", tread),
-	new Action("Swim", swim),
-	new Action("Fall", fall),
-	new Action("Stop", stop)
+world.actions = [
+	quitAction,
+	viewAction,
+	new Action("Animate", animate)
 ];
