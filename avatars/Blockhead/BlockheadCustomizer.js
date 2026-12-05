@@ -1,4 +1,3 @@
-
 // Have some ground for egg avatar to stand on
 var ground = new Box(); // for the ground
 ground.penetratable = false;
@@ -22,6 +21,7 @@ function changeSkin() {
 	if (s != null) {
 		avatarCustomization.setCustomProperty("skin", skins.name[s]+"_skin.png");
 		avatarCustomization.setCustomProperty("slim", skins.slim[s]);
+		// @ts-expect-error defined in Blockhead.js
 		reskin();
 	}
 }
@@ -35,7 +35,9 @@ function roundShapes() {
 	if (body != null) {
 		avatar.removeChild(body);
 	}
+	// @ts-expect-error defined in Blockhead.js
 	buildAvatarBody();
+	// @ts-expect-error defined in Blockhead.js
 	reskin();
 }
 
