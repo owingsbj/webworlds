@@ -16,7 +16,9 @@ world.addObject(ground);
 
 // Action to make the avatar walk, run, etc
 function animate() {
-	var s = select("Select animation", ["walk", "run", "tread", "swim", "fall", "stop"]);
+	var s = select("Select animation", ["walk", "run", "tread", "swim", "fall", "stop"],
+		["../walking.png", "../running.png", "../treading.png", "../swimming.png", "../falling.png", "../still.png"]
+	);
 	if (s != null) {
 		if (s == 0) {
 			avatar.startAnimation("walking", 1, 1);
