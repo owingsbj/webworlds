@@ -342,14 +342,15 @@ Objects can be arranged in a hierarchy, with a parent and children.  When associ
 
 #### Dynamic Properties
 
-These properties cause an object to move.  They are good for objects mimicking machinery or natural objects that have motion.
+These properties cause an object to move.  They are good for objects mimicking machinery or natural objects that have motion.  Note that
+they do not require the object to be physical.
 
 - **animations** -- a list of animations associated with this object.
 - **angularVelocity** -- the rate of spin of the object in x y and z dimensions.  Setting this to a value will cause the object to start spinning.
 - **startPosition** -- defines one corner of a box that limits the range of movement of the object.
-- **stopPosition** -- defines the second corner of a box that limits the ranger of movement of the object.
-- **startVelocity** -- defines a minimal velocity of an object.
-- **stopVelocity** -- defines a maximum velocity of an object.
+- **stopPosition** -- defines the second corner of a box that limits the ranger of movement of the object.  (If it equals startPosition the movement is unbounded.)
+- **startRotation** -- defines a minimal rotation of an object.
+- **stopRotation** -- defines a maximum rotation of an object.  (If it equals startRotation the rotation is unbounded.)
 - **thrust** -- this causes acceleration of an object.  The thrust is a vector of three values pointing to the direction where acceleration should occur.
 - **timer** -- this sets a timer on the object that fires the *onTimer* event when it times out.  The timer is in milliseconds.
 - **torque** -- this increases angular momentum of an object (spinning).

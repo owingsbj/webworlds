@@ -3,13 +3,6 @@
 // Starter type declarations for the WebWorld avatar/world JavaScript API,
 // written from reference.md. This is a global script file: it deliberately has
 // no import/export so every declaration is visible in all scripts.
-//
-// ASSUMPTIONS TO VERIFY (search for "VERIFY"):
-//  - Base class name Object3D (the reference only says "3D object").
-//  - Return types of mutating Vector/Color methods (declared void).
-//  - taper property names (taperX / taperY), and a few other types marked VERIFY.
-//  - The reference spells ambientLightIntensity "ambientLIghtIntensity";
-//    the correctly spelled name is declared here.
 
 type EventHandler = (...args: any[]) => void;
 
@@ -185,10 +178,10 @@ declare class Color {
     red: number;
     green: number;
     blue: number;
-    /** Mixes a color into this color (average). */ // VERIFY return type
-    mix(color: Color): void;
-    /** Darkens this color toward black. */ // VERIFY return type
-    darker(): void;
+    /** Mixes a color into this color (average). */
+    mix(color: Color): Color;
+    /** Darkens this color toward black. */
+    darker(): Color;
 }
 
 declare class Texture {
@@ -235,7 +228,7 @@ declare class Vector {
     clone(): Vector;
     /** Sets this vector to the cross product with another vector. */
     cross(vector: Vector): Vector;
-    /** Dot product with another vector. (The reference says it "sets the vector"; VERIFY.) */
+    /** Dot product with another vector. */
     dot(vector: Vector): number;
     /** Reflection of this vector about a plane with the given normal. */
     getReflection(normal_vector: Vector): Vector;
@@ -280,7 +273,7 @@ declare class Quaternion {
 // 3D objects
 // ---------------------------------------------------------------------------
 
-/** Common base for all 3D objects (VERIFY the real class name). */
+/** Common base for all 3D objects. */
 declare class Object3D {
     constructor();
 
@@ -316,9 +309,9 @@ declare class Object3D {
     shearY: number;
     /** Size of the object. */
     size: Vector;
-    /** Pinches the top of the object in the X dimension. VERIFY name and type. */
+    /** Pinches the top of the object in the X dimension. */
     taperX: number;
-    /** Pinches the top of the object in the Y dimension. VERIFY name and type. */
+    /** Pinches the top of the object in the Y dimension. */
     taperY: number;
     /** Twists the object like taffy. */
     twist: number;
@@ -487,7 +480,7 @@ declare class Object3D {
 
     // ----- Dynamic properties -----
 
-    /** Animations associated with this object. VERIFY type. */
+    /** Animations associated with this object. */
     animations: string[];
     /** Rate of spin about x, y, z. */
     angularVelocity: Vector;
@@ -495,10 +488,10 @@ declare class Object3D {
     startPosition: Vector;
     /** Opposite corner of the box limiting the object's range of movement. */
     stopPosition: Vector;
-    /** Minimal velocity. VERIFY type. */
-    startVelocity: Vector;
-    /** Maximum velocity. VERIFY type. */
-    stopVelocity: Vector;
+    /** Minimal rotation. */
+    startRotation: Vector;
+    /** Maximum rotation. */
+    stopRotation: Vector;
     /** Acceleration vector. */
     thrust: Vector;
     /** Milliseconds until onTimer fires. Reset it in onTimer for repeating events. */
@@ -516,7 +509,7 @@ declare class Object3D {
     elasticity: number;
     /** Freedom to move along [x, y, z]. */
     freedomMove: [boolean, boolean, boolean];
-    /** Freedom to rotate around [x, y, z]. VERIFY element type. */
+    /** Freedom to rotate around [x, y, z] axis. */
     freedomRotate: [boolean, boolean, boolean];
     /** Resistance to movement of adjacent objects (multiplied with the other object's friction). Default 1. */
     friction: number;
@@ -549,7 +542,7 @@ declare class Object3D {
 
     // ----- Events -----
 
-    /** Pressed and released with no movement. `side` type is a VERIFY. */
+    /** Pressed and released with no movement. */
     onTouch: ((user: User, side: string, x: number, y: number) => void) | null;
     /** Object first pressed (mouse-down). */
     onPress: EventHandler | null;
@@ -714,9 +707,9 @@ declare class ParticleEmitter extends Object3D {
     particleDrag: number;
     /** Gravity on particles; negative values rise, like smoke. */
     particleGravity: number;
-    /** Randomness added to the initial position. VERIFY type (likely Vector). */
+    /** Randomness added to the initial position. */
     particlePositionRandom: Vector;
-    /** Image used for the particles. VERIFY type (file name?). */
+    /** Image used for the particles.  (A URL or relative file.) */
     particleImage: string;
     /** Initial transparency of the particle image. */
     particleTransparency: number;
@@ -728,7 +721,7 @@ declare class ParticleEmitter extends Object3D {
     particleGrowthRate: number;
     /** Speed and direction of particles leaving the emitter. */
     particleVelocity: Vector;
-    /** Randomness added to velocity to "spray" the particles. VERIFY type. */
+    /** Randomness added to velocity to "spray" the particles. */
     particleVelocityRandom: Vector;
     /** Starts emitting particles. Must be called for any particles to be seen. */
     startAnimation(): void;
