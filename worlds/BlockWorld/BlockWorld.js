@@ -62,13 +62,13 @@ world.addObject(ground);
 
 // Create the water
 var waterTexture = new Texture("water.png", 0.002, 0.002);
-waterTexture.velocityX = 0.00005;
+waterTexture.velocityX = 0.00001;
 var water = new Translucency();
 water.name = "water";
 water.shadowless = true;
 water.penetratable = true;
-water.size = new Vector(1000, 1000, 100);
-water.position =  new Vector(0, 0, -51);  // a little lower than base land
+water.size = new Vector(1000, 1000, 1000);
+water.position =  new Vector(0, 0, -501);  // a little lower than base land
 water.solid = false;
 water.density = 1;
 water.friction = 0.25;
@@ -103,7 +103,8 @@ world.addObject(water);
 
 // a second phantom water layer for better visual effect
 var water2texture = new Texture("water.png", 0.004 ,0.004, 45);
-water2texture.velocityX = 0.00005001;
+water2texture.velocityX = 0.00002;
+water2texture.velocityY = 0.00001;
 var water2 = new Box();
 water2.shadowless = true;
 water2.phantom = true;
@@ -116,24 +117,14 @@ water2.textureTop = water2texture;
 water2.shininessTop = 0.1;
 world.addObject(water2);
 
-// a third phantom water layer for even better looking water
-var water3texture = new Texture("water.png", 0.008, 0.008, 33);
-water3texture.velocityY = 0.00001;
-var water3 = water2.clone();
-water3.colorTop = new Color(0x80FF80);
-water3.textureTop = water3texture;
-water3.transparencyTop = 0.75;
-water3.shininessTop = 0.1;
-world.addObject(water3);
-
 // Create the sky
 var skyTexture = new Texture("sky.png", 0.25, 0.25);
 skyTexture.velocityY = 0.0005;
 var sky = new Sphere();
 sky.phantom = true;
 sky.shadowless = true;
-sky.position = new Vector(0, 0, -500);
 sky.size = new Vector(1500, 3000, 3000);
+sky.position = new Vector(0, 0, -500);
 sky.cutoutStart = 0.5; // half dome
 sky.rotation = new Quaternion(-90, 0, 1, 0);  // orient to a dome
 sky.hollow = 0.99;
@@ -147,13 +138,13 @@ world.addObject(sky);
 // Create air (to provide friction when falling and balloon floating)
 var air = new Cylinder();
 air.penetratable = true;
-air.position = new Vector(0, 0, 1000+water.position.z+water.size.z/2);  // need air to connect at water level
-air.size = new Vector(1000, 1000, 2000);
+air.size = new Vector(10000, 10000, 10000);
+air.position = new Vector(0, 0, 5000-1);  // need air to connect at water level
 air.transparency = 1.0;
 air.solid = false;
 air.friction = 0.1;
 air.slidingSound = "wind";
-air.density = 0.0002;
+air.density = 0.000414;
 world.addObject(air);
 
 
@@ -232,7 +223,7 @@ function dig() {
  * Make the avatar sink
  */
 function sink() {
-	avatar.density = avatar.density * 2;
+	avatar.density = avatar.density * 1.5;
 	console.info("Avatar density = "+avatar.density);
 }
 
@@ -240,7 +231,7 @@ function sink() {
  * Make the avatar float
  */
 function float() {
-	avatar.density = avatar.density / 2;
+	avatar.density = avatar.density / 1.5;
 	console.info("Avatar density = "+avatar.density);
 }
 

@@ -2,12 +2,12 @@
 
 avatar = new Sphere(); // the avatar will be in this sphere
 avatar.name = "Blockhead";
-avatar.size = new Vector(1, 0.5, 2);
+avatar.size = new Vector(0.75, 0.5, 2);
 avatar.transparency = 0.99; // the avatar is clear. The pieces of the avatar are inside.
 //  Note: the avatar is not completely transparent so that it can be picked
 avatar.elasticity = -0.5;
 //Make the avatar lighter than water but heavier than air, so it floats well to swim.
-avatar.density = 0.25;
+avatar.density = 0.75;
 avatar.addBehavior(new HumanMotionBehavior());
 
 function buildAvatarBody() {
@@ -31,8 +31,8 @@ function buildAvatarBody() {
     var focus = new Box();
     focus.name = "focus";
     focus.transparency = 1.0;
-    focus.position = new Vector(0, -0.25, 0.625);
-    body.addChild(focus);
+    focus.position = new Vector(0, 0, 0);
+    head.addChild(focus);
 
     var leftArm = new Box();
     leftArm.name = "left arm";

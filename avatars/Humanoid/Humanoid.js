@@ -5,11 +5,11 @@ var skin = "metal-skin.png";
 
 avatar = new Cylinder(); // the avatar will be in this
 avatar.name = "Humanoid";
-avatar.size = new Vector(0.5, 0.5, 2.1);
+avatar.size = new Vector(0.75, 0.5, 2);
 avatar.transparency = 0.99; // the avatar object is (almost) clear. The pieces of the avatar are inside.
 avatar.elasticity = -0.5;
 //Make the avatar lighter than water but heavier than air, so it floats well to swim.
-avatar.density = 0.5;
+avatar.density = 0.8;
 
 var torso = new Sphere();
 torso.name = "torso";

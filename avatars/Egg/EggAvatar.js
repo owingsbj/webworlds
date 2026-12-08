@@ -11,7 +11,7 @@ avatar.taperY = 0.25;
 avatar.texture = new Texture(skin+"_skin.png");
 
 //Make the egg quite a bit lighter than water but heavier than air, so it floats well in water.
-avatar.density = 0.25;
+avatar.density = 0.75;
 
 avatar.addBehavior(new SquishyBehavior());
 
