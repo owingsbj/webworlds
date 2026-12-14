@@ -73,6 +73,7 @@ These properties are defined:
 - **persistent** -- if set to true, the world will be saved (every few seconds) allowing the user to restore to the last state when rerunning.  You should set this to true for builder-style worlds.
 - **renderingThreshold** -- farthest distance to where objects are rendered.  This is multiplied by the extent of the object, so if an object is 2x2x2 it will rendered twice as far away as an object that is 1x1x1.
 - **score** -- if it's a game, you can set the score here.  Highest score is maintained across games.  This lets the user try to beat their score from previous games.
+- **simplePhysics** -- if this property is true, a simpler physics engine is used.  The simple engine is good for games because the avatar's movement is not impacted by issues like how steep the angle of ascent is, but doesn't correctly emulate complex object interactions or behaviors such objects floating on water.  It also cannot handle complex physical objects that are glued together.
 - **skyColor** -- this is the color of the sky (duh!)  In space this is black of course.  The default is a light blue.
 - **status** -- a message that displays at the top of the screen, to the right of the world name.
 - **sunColor** -- this is the color of the light emitted from the sun.  It's usually white, but you can tint it to give the world an alien glow.

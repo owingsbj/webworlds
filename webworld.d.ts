@@ -106,6 +106,8 @@ declare class World {
     persistent: boolean;
     /** Game score. The highest score is kept across games. */
     score: number;
+    /** If true, the simple physics engine is used. */
+    simplePhysics: boolean;
     /** Color of the sky. Default is light blue. */
     skyColor: Color;
     /** Message shown at the top of the screen, right of the world name. */
