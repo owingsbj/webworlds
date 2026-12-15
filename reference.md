@@ -297,7 +297,7 @@ There are predefined classes for the different types of 3D objects that can be c
 - **Cylinder** -- a cylindrical object.  This can also be tapered to form a cone.
 - **Sphere** -- a ball shaped object.  This can be distorted to form eggs and other interesting blob-like shapes.
 - **Torus** -- a tire or doughnut shaped object.
-- **Mesh** -- a flat, cylindrical, or spherical shape where one side of the shape can have a topography as specified by an array of values.  Meshes are good for creating the land of a world or complex shaped objects.
+- **Terrain** -- a flat, cylindrical, or spherical shape where one side of the shape can have a topography as specified by an array of values.  Terrains are good for creating the land of a world or complex shaped objects.
 - **Translucency** -- this is really a Box object, with special rendering that gives limited visibility when viewed inside of.  It can be useful for merky water effects.
 - **Plant** -- a folded surface that can be given a texture to simulate different types of plants.
 
@@ -314,7 +314,7 @@ Static properties are the first properties you need to know to properly shape an
 - **cutout** -- is an array of two values [*cutout start*, *cutout end*].  A cutout takes a "slice" out of the object.  For instance, a cutout of a cylinder can make it look like a block of cheese with a wedge missing.  The values range from 0.0 to 1.0, with [0.0, 0.5] cutting off half of the object.
 - **fullBright*Side*** -- ignores shading and illuminates the side as if it was lit internally.
 - **hollow** -- carves out the middle of the object.  You might not see a hollowed out middle unless the object also has a cutout.  This is a single value in the range 0.0 to 1.0, with 0.5 hollowing out half of the middle.
-- **meshSize** -- applies to Mesh objects.  This defines the grid size for the mesh as an array of [rows, columns].
+- **terrainSize** -- applies to Terrain objects.  This defines the grid size for the terrain as an array of [rows, columns].
 - **name** -- a name for the object.  This has special meaning for child objects for animations as it names the body part for the animation.
 - **position** -- the position of the object.  This is a vector of the three axis x, y and z.  Note that z axis is up/down in WebWorld.
 - **rotation** -- the rotation of the object.  This is a quarternion from which the rotation relative to any axis can be derived.
@@ -395,19 +395,19 @@ These methods exist on 3D objects:
 - **addBehavior(*behavior*)** -- adds the behavior *behavior* to the object.  A behavior can respond to actions on its host object and child objects of the host object, animating the objects and performing other effects.   See Behavior below.
 - **addChild(*o*)** -- adds a object *o* to this object's list of children.  This has the side-effect of setting the parent of *o* to this object.
 - **clone()** -- creates a copy of this object.  If the object has children, those children are cloned as well.
-- **createCone(row, column, height, baseSize)** -- applies to Mesh objects.  Creates a cone on the mesh.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the cone is at its base.
-- **createHill(row, column, height, baseSize)** -- applies to Mesh objects.  Creates a hill on the mesh.  Good for forming artificial landscapes.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the hill is at its base.
-- **createMound(row, column, height, baseSize)** -- applies to Mesh objects.  Creates a mound on the mesh.  Good for forming bowls (using a negative height).  *height* is the relative change of the height from its current value.  *baseSize* is how wide mound the mound is at its base.
-- **createPeak(row, column, height, baseSize)** -- applies to Mesh objects.  Creates a peak on the mesh.  Good for forming artificial mountains on landscapes.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the peak is at its base.
-- **createPlateau(row, column, height, baseSize)** -- applies to Mesh objects.  Creates a pleatea on the mesh.  This is a raised area with steep slopes.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the plateau is at its base.
+- **createCone(row, column, height, baseSize)** -- applies to Terrain objects.  Creates a cone on the terrain.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the cone is at its base.
+- **createHill(row, column, height, baseSize)** -- applies to Terrain objects.  Creates a hill on the terrain.  Good for forming artificial landscapes.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the hill is at its base.
+- **createMound(row, column, height, baseSize)** -- applies to Terrain objects.  Creates a mound on the terrain.  Good for forming bowls (using a negative height).  *height* is the relative change of the height from its current value.  *baseSize* is how wide mound the mound is at its base.
+- **createPeak(row, column, height, baseSize)** -- applies to Terrain objects.  Creates a peak on the terrain.  Good for forming artificial mountains on landscapes.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the peak is at its base.
+- **createPlateau(row, column, height, baseSize)** -- applies to Terrain objects.  Creates a pleatea on the terrain.  This is a raised area with steep slopes.  *height* is the relative change of the height from its current value.  *baseSize* is how wide the plateau is at its base.
 - **getChild(*name*)** -- returns the named child or null.
 - **getDescendant(*name*)** -- returns the named descendant (child, grandchild, etc) or null if no descendant of that name is found.
-- **getMeshCell(position)** -- applies to Mesh objects.  Given a position it returns the nearest cell.  Both position and cell are Vectors.
-- **getMeshValue(position)** --  given a position in space this returns the value of the mesh at that exact position.  This is a weighted average of the nearest points.  Use this method to place objects on the surface of a mesh.
-- **getMeshPoint(row, column)** -- applies to Mesh objects.  Gets the value of a single point in the mesh.
+- **getTerrainCell(position)** -- applies to Terrain objects.  Given a position it returns the nearest cell.  Both position and cell are Vectors.
+- **getTerrainValue(position)** --  given a position in space this returns the value of the terrain at that exact position.  This is a weighted average of the nearest points.  Use this method to place objects on the surface of a terrain.
+- **getTerrainPoint(row, column)** -- applies to Terrain objects.  Gets the value of a single point in the terrain.
 - **isDescendant(*name*)** -- returns true if there is a descendant with the given name. 
 - **removeChild(*o*)** -- removes object *o* from this object's list of children.  The parent of object *o* is also set to null.
-- **setMeshPoint(row, column, height)** -- applies to Mesh objects.  Sets the value of a single point on the mesh.  The *row* and *column* define the point on the mesh (from zero to mesh size).  The *height* value defines the factor the mesh height varies from the original height of the mesh, with 0.5 being the default.
+- **setTerrainPoint(row, column, height)** -- applies to Terrain objects.  Sets the value of a single point on the terrain.  The *row* and *column* define the point on the terrain (from zero to terrain size).  The *height* value defines the factor the terrain height varies from the original height of the terrain, with 0.5 being the default.
 - **startAnimation(*animation*, *rate*, *range*)** -- starts running the named animation.  See the [Built-Ins](builtins.md) page for a list of available animations.  *rate* is how fast the animation runs, with 1 being normal speed.  *range* is how much movement the animation makes, with 1 being normal.  Note that animations don't actually move the object, they only move the appearance of the object  Some animations loop and some do not.  Some animations involve multiple objects.  In that case the objects are all child objects of the parent object that has the associated animation, and the child objects will have names that indicate their "part" with respect to animation.
 - **stopAnimation()** -- stops any currently running animation on the object.
 - **updateRendering()** -- this method should be called after changes to a displayed object that modify its shape.

@@ -6,30 +6,31 @@ world.fogDensity = 0.1;
 world.persistent = true;
 world.playSong("es9pt2.ogg", 0.05);
 //world.moveType = "confront";
-world.renderingThreshold = 25;
+world.renderingThreshold = 50;
+world.simplePhysics = true;
 
 // Preload sounds so there won't be a delay when first played
 world.preloadSound("create.ogg");
 world.preloadSound("destroy.ogg");
 
 // Create the ground
-var ground = new Mesh(); // for the ground
+var ground = new Terrain(); // for the ground
 ground.penetratable = false;
 ground.impactSound = "grass";
 ground.colorTop = new Color(0x00E000); // top green, like grass
 ground.color = new Color(0x404000); // all others sides brown
 ground.size = new Vector(1000, 1000, 250);
 ground.position = new Vector(0, 0, 0);
-var meshSize = 250;
-ground.meshSize = /** @type {[number, number]} */ ([meshSize, meshSize]);
+var terrainSize = 250;
+ground.terrainSize = /** @type {[number, number]} */ ([terrainSize, terrainSize]);
 ground.textureTop = new Texture("moss", 0.005, 0.005);
 
 // - add a few hills and peaks
 var ruggedness = Math.random();
 for (var i = 0; i < 1000 * ruggedness; i++) {
-	var x = meshSize * Math.random();
-	var y = meshSize * Math.random();
-	var baseSize = 0.25 * meshSize * Math.random() + 5;
+	var x = terrainSize * Math.random();
+	var y = terrainSize * Math.random();
+	var baseSize = 0.25 * terrainSize * Math.random() + 5;
 	if (Math.random() < ruggedness) {
 		ground.createPeak(x, y, Math.random() * 0.02, baseSize);
 	} else {
@@ -39,23 +40,23 @@ for (var i = 0; i < 1000 * ruggedness; i++) {
 
 // - add a few ponds/lakes (reverse hills)
 for (i = 0; i < 25; i++) {
-	x = Math.trunc(meshSize * Math.random());
-	y = Math.trunc(meshSize * Math.random());
+	x = Math.trunc(terrainSize * Math.random());
+	y = Math.trunc(terrainSize * Math.random());
 	var depth = Math.random() * 0.1;
-	baseSize = Math.trunc(Math.random() * meshSize / 5) + 10;
+	baseSize = Math.trunc(Math.random() * terrainSize / 5) + 10;
 	ground.createHill(x, y, -depth, baseSize);
 }
 
 // - and level the edges to avoid showing sides of water
-for (i = 0; i <= meshSize; i++) {
-    ground.setMeshPoint(0, i, 0.5);
-    ground.setMeshPoint(1, i, 0.5);
-    ground.setMeshPoint(meshSize - 1, i, 0.5);
-    ground.setMeshPoint(meshSize, i, 0.5);
-    ground.setMeshPoint(i, 0, 0.5);
-    ground.setMeshPoint(i, 1, 0.5);
-    ground.setMeshPoint(i, meshSize - 1, 0.5);
-    ground.setMeshPoint(i, meshSize, 0.5);
+for (i = 0; i <= terrainSize; i++) {
+    ground.setTerrainPoint(0, i, 0.5);
+    ground.setTerrainPoint(1, i, 0.5);
+    ground.setTerrainPoint(terrainSize - 1, i, 0.5);
+    ground.setTerrainPoint(terrainSize, i, 0.5);
+    ground.setTerrainPoint(i, 0, 0.5);
+    ground.setTerrainPoint(i, 1, 0.5);
+    ground.setTerrainPoint(i, terrainSize - 1, 0.5);
+    ground.setTerrainPoint(i, terrainSize, 0.5);
 }
 
 world.addObject(ground);
@@ -150,18 +151,18 @@ world.addObject(air);
 
 // plant some patches of grass
 var windBendBehavior = new WindBendBehavior();
-for (var i = 0; i < 10; i++) {
+for (var i = 0; i < 100; i++) {
     var patchx = Math.random() * ground.size.x - ground.size.x / 2;
     var patchy = Math.random() * ground.size.y - ground.size.y / 2;
 //    var box = new Box();
-//    box.position = new Vector(patchx, patchy, ground.getMeshValue(new Vector(patchx, patchy, 0)) + 1);
+//    box.position = new Vector(patchx, patchy, ground.getTerrainValue(new Vector(patchx, patchy, 0)) + 1);
 //    box.phantom = true;
 //    world.addObject(box);
     var patchSize = 10;
     for (var j = 0; j < patchSize; j++) {
         var plantx = patchx + Math.random() * 10;
         var planty = patchy + Math.random() * 10;
-        var groundHeight = ground.getMeshValue(new Vector(plantx, planty, 0));
+        var groundHeight = ground.getTerrainValue(new Vector(plantx, planty, 0));
 		if (groundHeight < 0) {
 			continue;
 		}
@@ -191,15 +192,15 @@ function jump() {
  * Make the avatar build a hill.
  */
 function pile() {
-	var cell = ground.getMeshCell(avatar.position);
+	var cell = ground.getTerrainCell(avatar.position);
 	var i = Math.round(cell.x);
 	var j = Math.round(cell.y);
-	var avgHeight = (ground.getMeshPoint(i, j) +ground.getMeshPoint(i+1, j) + ground.getMeshPoint(i, j+1) + ground.getMeshPoint(i+1, j+1)) / 4; 
+	var avgHeight = (ground.getTerrainPoint(i, j) + ground.getTerrainPoint(i+1, j) + ground.getTerrainPoint(i, j+1) + ground.getTerrainPoint(i+1, j+1)) / 4;
 	var k = Math.round(250 * avgHeight) / 250 + 0.004;
-	ground.setMeshPoint(i, j, k);
-	ground.setMeshPoint(i + 1, j, k);
-	ground.setMeshPoint(i, j + 1, k);
-	ground.setMeshPoint(i + 1, j + 1, k);
+	ground.setTerrainPoint(i, j, k);
+	ground.setTerrainPoint(i + 1, j, k);
+	ground.setTerrainPoint(i, j + 1, k);
+	ground.setTerrainPoint(i + 1, j + 1, k);
 	ground.updateRendering();
 }
 
@@ -207,15 +208,15 @@ function pile() {
  * Make the avatar dig.
  */
 function dig() {
-	var cell = ground.getMeshCell(avatar.position);
+	var cell = ground.getTerrainCell(avatar.position);
 	var i = Math.round(cell.x);
 	var j = Math.round(cell.y);
-	var avgHeight = (ground.getMeshPoint(i, j) +ground.getMeshPoint(i+1, j) + ground.getMeshPoint(i, j+1) + ground.getMeshPoint(i+1, j+1)) / 4; 
+	var avgHeight = (ground.getTerrainPoint(i, j) + ground.getTerrainPoint(i+1, j) + ground.getTerrainPoint(i, j+1) + ground.getTerrainPoint(i+1, j+1)) / 4;
 	var k = Math.round(250 * avgHeight) / 250 - 0.004;
-	ground.setMeshPoint(i, j, k);
-	ground.setMeshPoint(i + 1, j, k);
-	ground.setMeshPoint(i, j + 1, k);
-	ground.setMeshPoint(i + 1, j + 1, k);
+	ground.setTerrainPoint(i, j, k);
+	ground.setTerrainPoint(i + 1, j, k);
+	ground.setTerrainPoint(i, j + 1, k);
+	ground.setTerrainPoint(i + 1, j + 1, k);
 	ground.updateRendering();
 }
 
@@ -246,23 +247,29 @@ function jumpBlock() {
 
 /** @this {Object3D} */
 function rollBlock() {
-	this.angularVelocity.add(0, 250, 0);
+	this.angularVelocity.add(0, 1000, 0);
 }
 
 /** @this {Object3D} */
 function spinBlock() {
-	this.angularVelocity.add(0, 0, 250);
+	this.angularVelocity.add(0, 0, 1000);
 }
 
 /** @this {Object3D} */
 function physicBlock() {
 	this.physical = true;
+	for (var child in this.children) {
+		this.children[child].physical = true;
+	}
 	console.info("Block is now physical");
 }
 
 /** @this {Object3D} */
 function stopBlock() {
     this.physical = false;
+	for (var child in this.children) {
+		this.children[child].physical = false;
+	}
 	this.torque.zero();
 	this.angularVelocity.zero();
 	this.thrust.zero();
@@ -276,6 +283,11 @@ function deleteBlock() {
 	blocks.splice(blocks.indexOf(this), 1);
 	world.status = "" + blocks.length + " blocks";
 	console.info("Block deleted.");
+}
+
+/** @this {Object3D} */
+function floatBlock() {
+	this.density = 0.5;
 }
 
 /**
@@ -300,10 +312,10 @@ function createBlockAbove() {
  */
 function createBlock(position) {	
 	var blockType = select("Select a block type", 
-			["brick", "boulder", "firepit", "fountain", "tree"],
-			["brick.jpg", "boulder.png", "fire.png", "drop.png", "tree.png"]);
+			["brick", "boulder", "cylinder", "tire", "sculpty", "firepit", "fountain", "tree"],
+			["brick.jpg", "boulder.png", "cylinder.png", "tire.png", "sculpty.png", "fire.png", "drop.png", "tree.png"]);
 	var block;
-	if (blockType == 0 ) {
+	if (blockType == 0 ) { // cube
 		block = new Box();
 		block.roundedTop = true;
 		block.roundedBottom = true;
@@ -316,7 +328,7 @@ function createBlock(position) {
 		block.position = position;
 		world.addObject(block);
 		block.addBehavior(new SquishyBehavior());
-	} else if (blockType == 1 ) {
+	} else if (blockType == 1 ) {  // ball
 		block = new Sphere();
 		block.penetratable = false;
 		block.impactSound = "concrete";
@@ -326,7 +338,50 @@ function createBlock(position) {
 		block.position = position;
 		world.addObject(block);
 		block.addBehavior(new SquishyBehavior());
-	} else if (blockType == 2) {
+		var subblock1 = new Sphere();  // another ball, glued on
+		subblock1.position.x = 1;
+		subblock1.gluedToParent = true;
+		block.addChild(subblock1);
+		var subblock2 = new Sphere();
+		subblock2.position.y = 1;
+		subblock2.gluedToParent = true;
+		block.addChild(subblock2);
+	} else if (blockType == 2) { // cylinder
+		block = new Cylinder();
+		block.penetratable = false;
+		block.rotation.spin(90, 1, 0, 0);
+		block.impactSound = "concrete";
+		block.texture = new Texture("concrete", 1, 1);
+		block.shininess = 0.1;  // so the bump map shows
+		block.size = new Vector(1.9999, 1.9999, 2);
+		//block.hollow = 0.95;
+		block.size = new Vector(10, 10, 1);
+		block.density = 0.0001;
+		block.position = position;
+		world.addObject(block);
+		block.addBehavior(new SquishyBehavior());
+	} else if (blockType == 3) { // tire
+		block = new Torus();
+		block.penetratable = false;
+		block.impactSound = "concrete";
+		block.texture = new Texture("concrete", 1, 1);
+		block.shininess = 0.1;  // so the bump map shows
+		block.size = new Vector(1.9999, 1.9999, 1);
+		block.position = position;
+		world.addObject(block);
+		block.addBehavior(new SquishyBehavior());
+	} else if (blockType == 4) { // sculpty
+		block = new Sculpty();
+		block.sculptyImage = "icosahedron"; //"rubber_duck_64x64.png";
+		block.penetratable = false;
+		block.impactSound = "concrete";
+		block.texture = new Texture("ice", 1, 1);
+		block.texture.pixelated = true;
+		block.size = new Vector(1.9999, 1.9999, 2);
+		block.position = position;
+		world.addObject(block);
+		block.addBehavior(new SquishyBehavior());
+	} else if (blockType == 5) {
 		block = new Box();
 		block.penetratable = false;
 		block.impactSound = "concrete";
@@ -357,7 +412,7 @@ function createBlock(position) {
 		fire.particleVelocityRandom = new Vector(0.25, 0.25, 0.5);
 		world.addObject(block);
 		fire.startAnimation();
-	} else if (blockType == 3) {
+	} else if (blockType == 6) {
 		block = new Box();
 		block.penetratable = false;
 		block.impactSound = "concrete";
@@ -389,7 +444,7 @@ function createBlock(position) {
 		fountain.particleVelocityRandom = new Vector(1, 1, 1);
 		world.addObject(block);
 		fountain.startAnimation();
-	} else if (blockType == 4) {
+	} else if (blockType == 7) {
 		block = new Box();
 		block.penetratable = false;
 		block.impactSound = "concrete";
@@ -423,7 +478,8 @@ function createBlock(position) {
 		new Action("spin", spinBlock),
 		new Action("physics", physicBlock),
 		new Action("stop", stopBlock),
-		new Action("delete", deleteBlock)
+		new Action("delete", deleteBlock),
+		new Action("float", floatBlock)
 	];
     block.density = 10.0;
 //    block.physical = true;
@@ -432,7 +488,7 @@ function createBlock(position) {
 //		this.velocity = new Vector(0, 0, 0);
 //		this.angularVelocity = new Vector(0, 0, 0);
 //	};
-	block.timer = 5000;
+//	block.timer = 5000;
 	blocks.push(block);
 	world.playSound("create.ogg", 1);
 	world.status = "" + blocks.length + " blocks";
@@ -489,7 +545,7 @@ function getPositionAheadOfAvatar() {
 function teleport() {
     var px = (Math.random() - 0.5) * ground.size.x * 0.9;
     var py = (Math.random()  - 0.5) * ground.size.y * 0.9;
-    avatar.position = new Vector(px, py, Math.max(1, ground.getMeshValue(new Vector(px, py, 0))));
+    avatar.position = new Vector(px, py, Math.max(1, ground.getTerrainValue(new Vector(px, py, 0))));
 }
 
 // setup actions for the avatar

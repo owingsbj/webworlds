@@ -619,11 +619,11 @@ declare class Translucency extends Box {
 }
 
 /** A flat, cylindrical or spherical shape with a topography. Good for land. */
-declare class Mesh extends Object3D {
+declare class Terrain extends Object3D {
     constructor();
     /** Grid size: [rows, columns]. */
-    meshSize: [number, number];
-    // (The reference does not mark getMeshValue as Mesh-only, but it is declared here with the other mesh methods.)
+    terrainSize: [number, number];
+    // (The reference does not mark getTerrainValue as Terrain-only, but it is declared here with the other terrain methods.)
     /** Creates a cone. height is relative to the current value; baseSize is the width at the base. */
     createCone(row: number, column: number, height: number, baseSize: number): void;
     /** Creates a hill. height is relative to the current value; baseSize is the width at the base. */
@@ -635,13 +635,13 @@ declare class Mesh extends Object3D {
     /** Creates a plateau: a raised area with steep slopes. */
     createPlateau(row: number, column: number, height: number, baseSize: number): void;
     /** Given a position, returns the nearest cell as a Vector. */
-    getMeshCell(position: Vector): Vector;
-    /** Value of the mesh at an exact position (weighted average of nearest points). Use to place objects on the surface. */
-    getMeshValue(position: Vector): number;
-    /** Value of a single point in the mesh. */
-    getMeshPoint(row: number, column: number): number;
-    /** Sets a single point. height is the factor the mesh height varies from the original (0.5 is default). */
-    setMeshPoint(row: number, column: number, height: number): void;
+    getTerrainCell(position: Vector): Vector;
+    /** Value of the terrain at an exact position (weighted average of nearest points). Use to place objects on the surface. */
+    getTerrainValue(position: Vector): number;
+    /** Value of a single point in the terrain. */
+    getTerrainPoint(row: number, column: number): number;
+    /** Sets a single point. height is the factor the terrain height varies from the original (0.5 is default). */
+    setTerrainPoint(row: number, column: number, height: number): void;
 }
 
 // ---------------------------------------------------------------------------
@@ -729,4 +729,9 @@ declare class ParticleEmitter extends Object3D {
     startAnimation(): void;
     /** Stops emitting particles. */
     stopAnimation(): void;
+}
+
+declare class Sculpty extends Object3D {
+    constructor();
+    sculptyImage: String;
 }
